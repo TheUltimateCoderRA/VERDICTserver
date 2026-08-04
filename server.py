@@ -1,6 +1,7 @@
 import os
 import json
 from fastapi import FastAPI, Body
+from fastapi.middleware.cors import CORSMiddleware  # Added CORS import
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
@@ -15,6 +16,16 @@ apifyKey = os.getenv("APIFY_TOKEN")
 geminiKey = os.getenv("GEMINI_KEY")
 
 app = FastAPI()
+
+# ------------------ Enable CORS ------------------
+# This allows browsers to make requests from any domain/origin (including local HTML files)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # ------------------ Database ------------------
 class Database:
